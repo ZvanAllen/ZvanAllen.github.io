@@ -585,9 +585,9 @@
       <div class="walk-head">
         <div>
           <p class="eyebrow">Interactive walkthroughs</p>
-          <h2 id="walk-title">Step through the evaluations</h2>
+          <h2 id="walk-title">Step through the research</h2>
         </div>
-        <p class="walk-sub">Four studies you can explore in the browser, each with its methods, sources and code. Best on a laptop or desktop.</p>
+        <p class="walk-sub">Explore three AI evaluations and a 3D emergency department simulation in your browser. Best on a laptop or desktop.</p>
       </div>
       <div class="walk-grid">
         <a class="walk-card" href="projects/qualframe-multiverse/">
@@ -620,12 +620,12 @@
           </div>
         </a>
         <a class="walk-card" href="projects/ed-decision-replay/">
-          <img src="projects/ed-decision-replay/thumb.jpg" width="720" height="378" alt="Two synchronized 3D emergency-department floors comparing a triage rule with a language model" loading="lazy">
+          <img src="projects/ed-decision-replay/social-card.png" width="1280" height="720" alt="3D view of a simulated emergency department waiting room and treatment bays" loading="lazy">
           <div class="walk-body">
-            <span class="tag tag-accent">LLM decisions &middot; synthetic ED</span>
-            <h3>Rule or model: who should the doctor see next?</h3>
-            <p>A triage rule and a local language model choose patients from identical synthetic arrivals, with every model input, reply and fallback recorded.</p>
-            <span class="walk-cta">Open the replay &rarr;</span>
+            <span class="tag tag-accent">3D simulation</span>
+            <h3>A day in the emergency department</h3>
+            <p>Follow a simulated patient from the waiting room to imaging. When the patient leaves for a scan, what happens to their treatment bay?</p>
+            <span class="walk-cta">Explore the 3D replay &rarr;</span>
           </div>
         </a>
       </div>
@@ -688,7 +688,7 @@
             <div class="item-top"><h4>Rule or model in the ED queue</h4><span class="tag">Exploratory &middot; synthetic data</span></div>
             <p>Saved runs of the ED simulator that share arrivals and staffing but swap one decision: a CTAS triage rule or a local language model (GPT-OSS 20B) chooses the next patient. Every model input, reply and executed action is recorded, including timeouts that fall back to the rule.</p>
             <p class="evidence">The replay shows where the runs diverge and what each choice costs other patients. One synthetic day cannot establish clinical benefit or safety.</p>
-            <div class="item-links"><a class="text-link" href="projects/ed-decision-replay/">Interactive replay</a><a class="text-link" href="https://github.com/ZvanAllen/edsim" target="_blank" rel="noopener noreferrer">Simulator on GitHub</a></div>
+            <div class="item-links"><a class="text-link" href="projects/ed-ai-replay/">Rule vs. AI replay</a><a class="text-link" href="https://github.com/ZvanAllen/edsim" target="_blank" rel="noopener noreferrer">Simulator on GitHub</a></div>
           </div>
           <div class="item">
             <div class="item-top"><h4>Intended or Perceived?</h4><span class="tag">Exploratory &middot; not peer reviewed</span></div>
@@ -722,11 +722,15 @@
             <p>A deterministic Python application that turns a clinic's manual intake, triage and routing workflow into explicit, reviewable logic, co-designed with clinicians and frontline triage staff.</p>
             <p class="evidence">Validation to date: <strong>95% adjusted agreement</strong> with clinical triage decisions across <strong>40 mock cases</strong>, using a standardized evaluation rubric.</p>
           </div>
-          <div class="item">
+          <div class="item" id="ed-simulator">
             <div class="item-top"><h4>ED Simulator</h4><span class="tag">Open source &middot; synthetic data</span></div>
-            <p>A discrete-event simulator of emergency-department patient flow with an offline 3D replay viewer, for exploring how changes in demand, staffing, capacity and workflow affect flow. Every event and decision can be inspected and replayed.</p>
-            <p class="evidence">The included example uses illustrative inputs. The model is not calibrated to a hospital or clinically validated.</p>
-            <div class="item-links"><a class="text-link" href="https://github.com/ZvanAllen/edsim" target="_blank" rel="noopener noreferrer">edsim on GitHub</a><a class="text-link" href="projects/ed-decision-replay/">Decision replay: rule vs. local LLM</a></div>
+            <p>A discrete-event simulation of patient flow through an emergency department. Take a guided 3D tour, inspect staff activity and room availability, or compare how two rules choose the next patient: priority-first and wait-aware.</p>
+            <p class="evidence">The two runs share the same synthetic arrivals but begin the day with different queues. This example illustrates how the rules work, not which is better. The simulator is not calibrated to a hospital or clinically validated.</p>
+            <div class="item-links">
+              <a class="text-link" href="projects/ed-decision-replay/">3D tour and policy comparison</a>
+              <a class="text-link" href="projects/ed-ai-replay/">Decision replay: rule vs. local LLM</a>
+              <a class="text-link" href="https://github.com/ZvanAllen/edsim" target="_blank" rel="noopener noreferrer">edsim on GitHub</a>
+            </div>
           </div>
           <div class="item">
             <div class="item-top"><h4>Modernizing the Rourke Baby Record</h4><span class="tag">Project design &amp; oversight</span></div>
@@ -810,7 +814,7 @@
       <ul class="news-list">
         <li class="news-item">
           <span class="news-date">Dec 2026</span>
-          <p><strong>Four interactive walkthroughs</strong>: compare repeated QualFrame coding decisions, judge whether a robot finished a task, explore <em>Pressure or Persuasion?</em>, and replay a synthetic ED queue under a triage rule and a local language model. <a class="text-link" href="#walkthroughs">Explore them</a></p>
+          <p><strong>Four interactive walkthroughs</strong>: compare repeated QualFrame coding decisions, judge whether a robot finished a task, explore <em>Pressure or Persuasion?</em>, and follow a patient through a simulated emergency department in 3D. <a class="text-link" href="#walkthroughs">Explore them</a></p>
         </li>
         <li class="news-item">
           <span class="news-date">Nov 2026</span>
