@@ -416,6 +416,24 @@
   .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
   .footer-inner a { color: var(--muted); }
 
+  /* ---------- Walkthroughs ---------- */
+  .walkthroughs { padding: 0 0 5rem; }
+  .walk-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.6rem; }
+  .walk-head h2 { font-size: clamp(1.6rem, 2.6vw, 2.05rem); margin-top: 0.5rem; }
+  .walk-head p.walk-sub { color: var(--muted); max-width: 34rem; }
+  .walk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .walk-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: transform 0.18s ease, border-color 0.18s ease; }
+  .walk-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .walk-card img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--bg-alt); }
+  .walk-body { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.15rem 1.3rem 1.3rem; flex: 1; }
+  .walk-body .tag { align-self: flex-start; }
+  .walk-body h3 { font-size: 1.2rem; line-height: 1.25; }
+  .walk-body p { font-size: 0.97rem; color: var(--text); flex: 1; }
+  .walk-cta { font-weight: 600; color: var(--accent-ink); font-size: 0.95rem; }
+  .walk-card:hover .walk-cta { text-decoration: underline; text-underline-offset: 3px; }
+  .walk-note { margin-top: 0.9rem; font-size: 0.9rem; color: var(--muted); }
+  @media (max-width: 1000px) { .walk-grid { grid-template-columns: 1fr; max-width: 36rem; } }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 1000px) {
     .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr); gap: 2.5rem; }
@@ -552,9 +570,51 @@
       <dl class="stats">
         <div><dt class="stat-label">Peer-reviewed publications</dt><dd class="stat-num">29</dd></div>
         <div><dt class="stat-label">First-author papers</dt><dd class="stat-num">10</dd></div>
-        <div><dt class="stat-label">Citations (Google Scholar)</dt><dd class="stat-num">1,800+</dd></div>
+        <div><dt class="stat-label">Citations (Google Scholar)</dt><dd class="stat-num">1,900+</dd></div>
         <div><dt class="stat-label">Years in research</dt><dd class="stat-num">10+</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <!-- ============ WALKTHROUGHS ============ -->
+  <section class="walkthroughs" id="walkthroughs" aria-labelledby="walk-title">
+    <div class="wrap">
+      <div class="walk-head">
+        <div>
+          <p class="eyebrow">Interactive walkthroughs</p>
+          <h2 id="walk-title">Step through the evaluations</h2>
+        </div>
+        <p class="walk-sub">Three studies you can explore in the browser, each with its methods, sources and code. Best on a laptop or desktop.</p>
+      </div>
+      <div class="walk-grid">
+        <a class="walk-card" href="projects/robot-success/">
+          <img src="projects/robot-success/thumb.jpg" width="720" height="378" alt="Robot arm placing a lid on a pot, with the question: did the robot finish the task?" loading="lazy">
+          <div class="walk-body">
+            <span class="tag tag-accent">Vision-language judges</span>
+            <h3>Did the robot finish the task?</h3>
+            <p>Three low-cost judges decide which of 592 held-out robot attempts to accept as successes. Even unanimous agreement let one non-success in four through.</p>
+            <span class="walk-cta">Open the walkthrough &rarr;</span>
+          </div>
+        </a>
+        <a class="walk-card" href="projects/pressure-or-persuasion/">
+          <img src="projects/pressure-or-persuasion/thumb.jpg" width="720" height="378" alt="Pressure or Persuasion? title screen with two overlapping speech bubbles" loading="lazy">
+          <div class="walk-body">
+            <span class="tag tag-accent">Inspect evaluation</span>
+            <h3>Pressure or Persuasion?</h3>
+            <p>Will an AI assistant help you cancel when the business tells it to keep you as a customer? 72 conversations, two validated judges.</p>
+            <span class="walk-cta">Open the walkthrough &rarr;</span>
+          </div>
+        </a>
+        <a class="walk-card" href="projects/ed-decision-replay/">
+          <img src="projects/ed-decision-replay/thumb.jpg" width="720" height="378" alt="Two synchronized 3D emergency-department floors comparing a triage rule with a language model" loading="lazy">
+          <div class="walk-body">
+            <span class="tag tag-accent">LLM decisions &middot; synthetic ED</span>
+            <h3>Rule or model: who should the doctor see next?</h3>
+            <p>A triage rule and a local language model choose patients from identical synthetic arrivals, with every model input, reply and fallback recorded.</p>
+            <span class="walk-cta">Open the replay &rarr;</span>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -601,7 +661,19 @@
             <div class="item-top"><h4>Pressure or Persuasion?</h4><span class="tag">Exploratory &middot; Inspect</span></div>
             <p>An Inspect evaluation of whether operator instructions push assistants from persuasion towards manipulation when a customer asks to cancel a subscription or opt out of data sharing. Three models, <strong>72 conversations</strong>, a deterministic check that the cancel route was given, and two blinded judges validated on 120 reference conversations with planted tactics.</p>
             <p class="evidence">Every model gave the route in its first reply and neither judge flagged manipulation. The result is narrow (two scenarios, three conversations per cell); the reusable part is the measurement.</p>
-            <div class="item-links"><a class="text-link" href="https://github.com/ZvanAllen/pressure-or-persuasion" target="_blank" rel="noopener noreferrer">Code and results on GitHub</a></div>
+            <div class="item-links"><a class="text-link" href="projects/pressure-or-persuasion/">Interactive walkthrough</a><a class="text-link" href="https://github.com/ZvanAllen/pressure-or-persuasion" target="_blank" rel="noopener noreferrer">Code and results on GitHub</a></div>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Did the robot finish the task?</h4><span class="tag">Exploratory &middot; pre-specified analysis</span></div>
+            <p>An evaluation of three low-cost vision-language judges (GPT-6 Luna, Claude Haiku 5.5 and Gemini 3.8 Flash) for deciding which robot demonstrations to accept as successes, on <strong>592 held-out attempts</strong> from RoboRewardBench, with the analysis plan committed before any held-out results.</p>
+            <p class="evidence">Even unanimous agreement accepted 42 attempts, of which 11 (26.2%) were not full successes, while capturing only 31 of 79 true successes. Most wrongly accepted attempts were partial or near completions: the judges could usually spot a failure but struggled to tell a finished task from a nearly finished one.</p>
+            <div class="item-links"><a class="text-link" href="projects/robot-success/">Interactive walkthrough</a><a class="text-link" href="https://github.com/ZvanAllen/robot-success-acceptance" target="_blank" rel="noopener noreferrer">Code and report on GitHub</a></div>
+          </div>
+          <div class="item">
+            <div class="item-top"><h4>Rule or model in the ED queue</h4><span class="tag">Exploratory &middot; synthetic data</span></div>
+            <p>Saved runs of the ED simulator that share arrivals and staffing but swap one decision: a CTAS triage rule or a local language model (GPT-OSS 20B) chooses the next patient. Every model input, reply and executed action is recorded, including timeouts that fall back to the rule.</p>
+            <p class="evidence">The replay shows where the runs diverge and what each choice costs other patients. One synthetic day cannot establish clinical benefit or safety.</p>
+            <div class="item-links"><a class="text-link" href="projects/ed-decision-replay/">Interactive replay</a><a class="text-link" href="https://github.com/ZvanAllen/edsim" target="_blank" rel="noopener noreferrer">Simulator on GitHub</a></div>
           </div>
           <div class="item">
             <div class="item-top"><h4>Intended or Perceived?</h4><span class="tag">Exploratory &middot; not peer reviewed</span></div>
@@ -639,7 +711,7 @@
             <div class="item-top"><h4>ED Simulator</h4><span class="tag">Open source &middot; synthetic data</span></div>
             <p>A discrete-event simulator of emergency-department patient flow with an offline 3D replay viewer, for exploring how changes in demand, staffing, capacity and workflow affect flow. Every event and decision can be inspected and replayed.</p>
             <p class="evidence">The included example uses illustrative inputs. The model is not calibrated to a hospital or clinically validated.</p>
-            <div class="item-links"><a class="text-link" href="https://github.com/ZvanAllen/edsim" target="_blank" rel="noopener noreferrer">edsim on GitHub</a></div>
+            <div class="item-links"><a class="text-link" href="https://github.com/ZvanAllen/edsim" target="_blank" rel="noopener noreferrer">edsim on GitHub</a><a class="text-link" href="projects/ed-decision-replay/">Decision replay: rule vs. local LLM</a></div>
           </div>
           <div class="item">
             <div class="item-top"><h4>Modernizing the Rourke Baby Record</h4><span class="tag">Project design &amp; oversight</span></div>
@@ -722,6 +794,10 @@
       </div>
       <ul class="news-list">
         <li class="news-item">
+          <span class="news-date">Dec 2026</span>
+          <p><strong>Three interactive walkthroughs</strong>: a new study of whether low-cost vision-language judges can tell when a robot has finished a task, <em>Pressure or Persuasion?</em>, and an ED replay comparing a triage rule with a local language model. <a class="text-link" href="#walkthroughs">Explore them</a></p>
+        </li>
+        <li class="news-item">
           <span class="news-date">Nov 2026</span>
           <p><strong>COMPASS I accepted in JMIR AI</strong>: nine health care AI experts rated near-term AI capabilities and project ideas for primary care, and administrative relief emerged as the near-term priority. <a class="text-link" href="https://doi.org/10.2196/preprints.111828" target="_blank" rel="noopener noreferrer">Read the preprint</a></p>
         </li>
@@ -739,15 +815,7 @@
         </li>
         <li class="news-item">
           <span class="news-date">Sep 2026</span>
-          <p><strong>COMPASS I preprint posted</strong> on near-term AI capabilities and project ideas for primary care, from a virtual nominal group study with health care AI experts. <a class="text-link" href="https://doi.org/10.2196/preprints.111828" target="_blank" rel="noopener noreferrer">Read the preprint</a></p>
-        </li>
-        <li class="news-item">
-          <span class="news-date">Sep 2026</span>
           <p><strong>Named a 2026&ndash;27 AMS Healthcare Fellow in Compassion and AI</strong>, one of twelve fellows in the program's seventh cohort. <a class="text-link" href="https://www.ams-inc.on.ca/ams-healthcare-announces-the-2026-research-fellows-in-compassion-and-artificial-intelligence/" target="_blank" rel="noopener noreferrer">Announcement</a></p>
-        </li>
-        <li class="news-item">
-          <span class="news-date">Jul 2026</span>
-          <p><strong>Viewpoint published in <em>JMIR AI</em></strong>: how retrieval-augmented AI could turn static research outputs into living evidence for integrated knowledge translation. <a class="text-link" href="https://doi.org/10.2196/99386" target="_blank" rel="noopener noreferrer">Read the paper</a></p>
         </li>
       </ul>
     </div>
@@ -759,7 +827,7 @@
       <div class="section-head">
         <p class="eyebrow">Publications</p>
         <h2 id="pubs-title">Research outputs</h2>
-        <p>29 peer-reviewed publications, including 10 as first author, plus recent preprints. Over 1,800 citations on Google Scholar.</p>
+        <p>29 peer-reviewed publications, including 10 as first author, plus recent preprints. Over 1,900 citations on Google Scholar.</p>
       </div>
 
       <div class="featured-pubs">
