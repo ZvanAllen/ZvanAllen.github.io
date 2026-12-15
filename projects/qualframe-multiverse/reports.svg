@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 458" fill="none">
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#007971"/><stop offset=".48" stop-color="#009384"/><stop offset="1" stop-color="#004c4a"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="1" y1="0" x2=".1" y2="1">
+      <stop stop-color="#ff8555"/><stop offset=".53" stop-color="#fb6434"/><stop offset="1" stop-color="#db4519"/>
+    </linearGradient>
+    <pattern id="hatch" width="3.5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
+      <path d="M1 0V6" stroke="#fffdf4" stroke-opacity=".42" stroke-width=".85"/>
+      <path d="M2 0V6" stroke="#0d3735" stroke-opacity=".42" stroke-width=".7"/>
+    </pattern>
+    <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle r="1.15" cx="2.5" cy="2.5" fill="#0c403b" opacity=".36"/>
+    </pattern>
+    <path id="sheet" d="M0 0H197L273 76V338H0Z"/>
+    <clipPath id="trim"><use href="#sheet"/></clipPath>
+    <g id="text" stroke="currentColor" stroke-width="7">
+      <path d="M31 38H148M31 57H110" stroke-width="9"/>
+      <path d="M31 242H235M31 263H235M31 284H200M31 305H126" stroke-width="6"/>
+    </g>
+    <g id="punch">
+      <circle cx="128" cy="152" r="64" stroke="currentColor" stroke-width="3"/>
+      <circle cx="128" cy="152" r="55" fill="currentColor"/>
+    </g>
+    <g id="fold">
+      <path d="M197 0L273 76L197 97Z" fill="#072f2e" opacity=".25"/>
+      <path d="M197 0L273 76H197Z" fill="currentColor" opacity=".9"/>
+      <path d="M197 0L273 76H197Z" fill="url(#hatch)"/>
+    </g>
+  </defs>
+  <g stroke="#164341" stroke-width="1.2" opacity=".58">
+    <path d="M17 102H41M29 90V114M502 42H526M514 30V54M566 370H590M578 358V382M125 423H149M137 411V435"/>
+  </g>
+  <g transform="translate(42 88) rotate(-14)">
+    <use href="#sheet" fill="url(#green)"/>
+    <g clip-path="url(#trim)">
+      <path d="M-42 -8L315 124L315 360H-42Z" fill="url(#hatch)" opacity=".82"/>
+      <circle cx="3" cy="-2" r="202" fill="url(#grain)"/>
+      <use href="#text" color="#b1edda"/>
+      <use href="#punch" color="#f8f7f1"/>
+      <path d="M96 151L119 174L162 127" stroke="#00776e" stroke-width="16"/>
+      <use href="#fold" color="#62cabb"/>
+    </g>
+  </g>
+  <g transform="translate(309 44) rotate(14)" style="mix-blend-mode:multiply">
+    <use href="#sheet" fill="url(#orange)"/>
+    <g clip-path="url(#trim)">
+      <path d="M-12 -38L319 -10L315 359L8 347Z" fill="url(#hatch)" opacity=".78" transform="translate(273 0) scale(-1 1)"/>
+      <path d="M-12 40L318 244V350H-12Z" fill="url(#grain)" opacity=".8"/>
+      <use href="#text" color="#ffe2cb"/>
+      <use href="#punch" color="#fffdf7"/>
+      <path d="M97 152H159" stroke="#eb5327" stroke-width="16"/>
+      <use href="#fold" color="#ffab72"/>
+    </g>
+  </g>
+</svg>

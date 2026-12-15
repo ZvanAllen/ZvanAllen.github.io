@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Zack van Allen">
+  <meta name="description" content="Four runs of one AI coding workflow. Look beneath similar agreement scores to see which smoking-cessation reports actually got the same codes.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Same score. Same decisions? | Zack van Allen</title>
+  <link rel="canonical" href="https://zackvanallen.com/projects/qualframe-multiverse/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="zackvanallen.com">
+  <meta property="og:title" content="Same score. Same decisions? | Zack van Allen">
+  <meta property="og:description" content="Compare four runs of the same AI coding workflow on 40 smoking-cessation reports. Which codes changed even when the scores barely moved?">
+  <meta property="og:url" content="https://zackvanallen.com/projects/qualframe-multiverse/">
+  <meta property="og:image" content="https://zackvanallen.com/projects/qualframe-multiverse/social-card.png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Same score. Same decisions? Two reports marked present and absent.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23007167' d='M0 6L16 1L22 24L6 29Z'/%3E%3Cpath fill='%23f26a3b' d='M16 4L32 9L26 31L10 26Z'/%3E%3Cpath fill='%23102e30' d='M16 4L22 24L10 26Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="story.css">
+  <script defer src="screen.js"></script>
+  <script defer src="story.js"></script>
+</head>
+<body>
+<a class="skip" href="#decision">Skip to the decision</a>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4 0-7 0-10 2Zm0 0v14"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm10 10-10 5-10-5m20 5-10 5-10-5"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 4v7h7"/></symbol>
+</svg>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="/">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#007167" d="M0 6L16 1L22 24L6 29Z"/><path fill="#f26a3b" d="M16 4L32 9L26 31L10 26Z"/><path fill="#102e30" d="M16 4L22 24L10 26Z"/></svg>
+      Zack van Allen
+    </a>
+    <span class="field">AI evaluation</span>
+    <nav aria-label="Walkthrough">
+      <a href="#decision">Decision</a>
+      <a href="#stability">Stability</a>
+      <a href="#workflows">Workflows</a>
+      <a href="#review">Review</a>
+    </nav>
+    <a class="methods-link" href="#methods"><svg class="icon" aria-hidden="true"><use href="#book"/></svg> Methods &amp; data</a>
+  </div>
+</header>
+<main id="start">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">QualFrame / QualBench <span>·</span> 90 sec</p>
+      <h1>Same score.<br><em>Same decisions?</em></h1>
+      <p class="lede">I ran the same AI coding workflow four times on 40 smoking-cessation reports. The scores barely moved. What happened to the individual codes?</p>
+      <a class="btn" href="#decision">Try one decision <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="jump" href="#stability">Skip to results</a>
+    </div>
+    <img class="art" src="reports.svg" width="610" height="458" alt="">
+  </div>
+  <noscript><p class="wrap">Enable JavaScript for the controls and recorded rows. The main findings and methods are below.</p></noscript>
+  <section id="decision" tabindex="-1" class="wrap split opening" aria-labelledby="first-title">
+    <div>
+      <p class="eyebrow">01 &nbsp; Your decision</p>
+      <h2 id="first-title">Is there a plan?</h2>
+      <p><strong>Action planning</strong> means making a specific plan for a behaviour, including when, where, how often, how long or how intensely to do it.</p>
+    </div>
+    <div class="excerpt" id="excerpt" tabindex="-1">
+      <p class="micro">Fictional report · Practice only</p>
+      <blockquote>“To help participants quit smoking, the counsellor <mark>discussed</mark> <mark>taking a walk instead of smoking after dinner</mark>.”</blockquote>
+      <p id="enough">Enough evidence to code action planning as present?</p>
+      <div class="actions" role="group" aria-labelledby="enough" id="call">
+        <button aria-pressed="false">Yes</button><button aria-pressed="false">No</button><button aria-pressed="false">Unsure</button>
+        <a class="next" href="#stability"><span id="continue">Skip</span> <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div role="status" id="reading"></div>
+    </div>
+  </section>
+
+  <section class="night" id="stability" aria-labelledby="repeat-title" tabindex="-1">
+    <div class="wrap split study">
+      <div class="story">
+        <p class="eyebrow">02 &nbsp; Stability &nbsp; / &nbsp; Recorded runs</p>
+        <h2 id="repeat-title">Would you expect the same reports to get <em>the same codes?</em></h2>
+        <p>Each model checked 40 smoking-cessation reports for 94 techniques. Over four runs of one setup, MCC varied by less than 0.021.</p>
+      </div>
+      <div class="sheet" id="records">
+        <div class="row">
+          <p class="micro">Setup 09</p>
+          <div class="switch" id="repeat-model" role="group" aria-label="Model for repeats">
+            <button data-model="haiku" aria-pressed="true">Haiku</button><button data-model="luna" aria-pressed="false">Luna</button>
+          </div>
+        </div>
+        <p class="setup">Decide every code · Whole codebook · Low effort</p>
+        <div class="row strip">
+          <p id="spread">Spread <b>0.0209</b></p>
+          <button class="btn" id="reveal" aria-expanded="false" aria-controls="decisions browse"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span>Reveal decisions</span></button>
+        </div>
+        <div class="table-shell">
+          <table id="grid">
+            <caption class="sr">MCC against historical annotations and recorded labels by report and technique</caption>
+            <thead>
+              <tr><th scope="col">Run</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr>
+              <tr id="scores"><th scope="row">MCC</th><td>0.491</td><td>0.497</td><td>0.477</td><td>0.490</td></tr>
+            </thead>
+            <tbody id="decisions" hidden></tbody>
+          </table>
+          <div id="browse" hidden>
+            <div class="row legend">
+              <p><b>✓</b> Present &nbsp; <b>–</b> Absent</p>
+              <label><input type="checkbox" id="different" autocomplete="off"> Disagreements only</label>
+            </div>
+            <div class="row paging">
+              <span id="range"></span>
+              <div>
+                <button id="prev" aria-label="Previous pairs"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+                <button id="next" aria-label="Next pairs"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+              </div>
+            </div>
+            <p class="example" id="real-example"></p>
+            <p class="small">All pairs ever marked present, sorted by report draw then technique number. We compare codes, regardless of which words were quoted.</p>
+          </div>
+        </div>
+        <p class="small" id="guide">MCC measures agreement with historical human coding (HBCP). A missing annotation doesn’t confirm absence.</p>
+        <span id="repeat-live" class="sr" role="status"></span>
+      </div>
+      <div class="summary">
+        <h3>Of the report × technique pairs marked present at least once, how many were present in only 1–3 runs?</h3>
+        <div class="ratios">
+          <div><span>Claude Haiku 5.5</span><strong>64%</strong><span>288 of 451 pairs</span></div>
+          <div><span>GPT-6 Luna</span><strong>43%</strong><span>168 of 392 pairs</span></div>
+        </div>
+        <p class="small">This is variation <b>within one model</b>. Pairs never marked present are excluded. These figures tell us neither accuracy nor agreement between models.</p>
+      </div>
+    </div>
+    <div class="wrap under">
+      <details>
+        <summary>What does MCC measure?</summary>
+        <p>The Matthews correlation coefficient (MCC) measures agreement between two binary classifications. Here, 1 means perfect agreement, 0 means no correlation and −1 means perfect inverse agreement. It uses all 3,760 pairs per run.</p>
+        <p>The Human Behaviour-Change Project (HBCP) annotations are a historical reference. HBCP skipped Discussion sections and focused on the target behaviour. Models saw whole reports. Scoring treated unannotated pairs as absent, even though an annotator may never have assessed them. The reference cannot establish ground truth.</p>
+      </details>
+      <details id="counting">
+        <summary>Check the counts, omissions and precision</summary>
+        <p>Count each pair once. Divide pairs present in 1, 2 or 3 runs by pairs present in 1, 2, 3 or 4. Pairs with four absences stay outside this denominator.</p>
+        <table class="audit">
+          <caption>Pairs by number of runs marking them present</caption>
+          <thead><tr><th scope="col">Runs</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Haiku</th><td>3,309</td><td>129</td><td>93</td><td>66</td><td>163</td></tr>
+            <tr><th scope="row">Luna</th><td>3,367</td><td>79</td><td>44</td><td>45</td><td>224</td></tr>
+          </tbody>
+        </table>
+        <p>Haiku had 3,760 complete pairs. Luna had 3,759. One Luna pair was missing in run 2 and explicitly absent in the other three. We excluded this pair from the table and grid. It never entered the study’s denominator either.</p>
+        <p>All 38 runs completed, some after resuming. The study flagged 77 missing decisions across the screen. For the published MCCs, the study counted only recorded applications as present, including cases where the quotation could not be located. A missing decision counted as no application in that score. It remains missing here.</p>
+        <p>Displayed runs 1–4 follow release repeat IDs 0–3. Scores below are rounded to six decimals. We calculate spreads before rounding. The preprint’s two-decimal description rounds Haiku’s spread down to 0.02.</p>
+        <div id="precise"></div>
+      </details>
+    </div>
+    <div class="wrap"><a class="next" href="#workflows">Change the workflow <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  </section>
+
+  <section class="wrap" id="workflows" tabindex="-1" aria-labelledby="work-title">
+    <div class="split study">
+      <div class="story">
+        <p class="eyebrow">03 &nbsp; Workflows &nbsp; / &nbsp; Observed setups</p>
+        <h2 id="work-title">What if I changed the <em>workflow</em> instead of the model?</h2>
+        <p>I tested 16 of 32 possible setups per model. Only setup 09 ran four times per model. Across all 32 observed combinations, agreement ranged from <strong>0.236 to 0.573 MCC</strong>.</p>
+      </div>
+      <div class="sheet compare">
+        <div class="row">
+          <p class="micro">Compare setups</p>
+          <div class="switch" id="workflow-model" role="group" aria-label="Model for workflows">
+            <button data-model="haiku" aria-pressed="true">Haiku</button><button data-model="luna" aria-pressed="false">Luna</button>
+          </div>
+        </div>
+        <table id="comparison">
+          <caption class="sr">Observed MCC and five recorded settings for each selected setup</caption>
+          <thead><tr><th scope="col">Setup</th><th scope="col"><select id="left" autocomplete="off" aria-label="First setup"></select></th><th scope="col"><select id="right" autocomplete="off" aria-label="Second setup"></select></th></tr></thead>
+          <tbody id="settings"></tbody>
+        </table>
+        <p id="difference" role="status"></p>
+        <p class="small">The gap uses unrounded scores. Multiple settings changed together, so this comparison cannot isolate one effect.</p>
+        <p class="small" id="workflow-note"></p>
+      </div>
+      <div class="finding">
+        <h3>The instructions mattered more with the whole codebook.</h3>
+        <p>Across both models, how much higher was mean MCC when I asked for a decision on every code instead of asking for passages?</p>
+        <div class="bars">
+          <div>Whole book<span><i></i></span><b>+0.104</b></div>
+          <div>Five parts<span><i></i></span><b>+0.022</b></div>
+        </div>
+        <p class="small">Estimated interaction across the screen. Each mean gives equal weight to eight model–setup combinations.</p>
+      </div>
+    </div>
+    <details class="design">
+      <summary>How were the 32 combinations chosen?</summary>
+      <p>Five settings with two options each give 32 possibilities per model. This half-fraction screen tested 16 per model, 32 model–setup combinations in total. Only setup 09 ran four times per model. Its score here is the four-run mean. The other 30 combinations ran once each, for 38 runs.</p>
+      <p>“Find passages” asked for relevant quotes. “Decide every code” asked for a quote or an explicit absence for each technique. Each request included the full report and either the entire codebook or one of five parts. Effort levels were specific to each provider. Wording could be original or paraphrased. Order followed the codebook or a fixed shuffle.</p>
+      <p>The design set code order to the product of the other four factors coded −1 or +1 (E = ABCD, resolution V). The instructions × division interaction is inseparable from the effort × wording × order interaction. The conditional differences are screening estimates. Their interpretation assumes that three-way interaction is small.</p>
+    </details>
+    <a class="next" href="#review">Review the evidence <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
+
+  <section class="pale" id="review" tabindex="-1" aria-labelledby="review-title">
+    <div class="wrap split">
+      <div class="story">
+        <p class="eyebrow">04 &nbsp; Human review</p>
+        <h2 id="review-title">Back to the walk <em>after dinner.</em></h2>
+        <p>One word matters here. Does “discussed” mean the participant made a plan, or only considered an idea?</p>
+        <p id="recall"></p>
+        <details>
+          <summary>What do the released tools record?</summary>
+          <p><b>QualFrame</b> records the input and codebook hashes, prompt version, model settings and costs. It links a proposed code to the source passage, flags quotations it cannot locate and stores review actions separately from the proposal.</p>
+          <p><b>QualBench</b> compares saved outputs with each other or with a reference, offline. This study scored whether a technique appeared anywhere in a report. It did not require the model and annotator to select the same passage.</p>
+          <p>This page illustrates a review. It runs neither tool. Its fictional passage was never scored in the study.</p>
+        </details>
+      </div>
+      <div class="sheet review-sheet">
+        <div class="row"><p class="micro">Fictional proposal</p><a href="#excerpt">View source <span aria-hidden="true">↗</span></a></div>
+        <h3>1.4 &nbsp; Action planning <span>Present</span></h3>
+        <blockquote>“<mark id="evidence">discussed taking a walk instead of smoking after dinner</mark>”</blockquote>
+        <p class="small">The proposal treats the activity and its timing as a plan.</p>
+        <div role="group" class="actions" aria-label="Review proposal" id="choices">
+          <button>Accept</button><button aria-expanded="false" aria-controls="edit-panel">Edit</button><button>Reject</button><button>Defer</button>
+        </div>
+        <div hidden id="edit-panel">
+          <label for="edit">Change the quoted evidence</label>
+          <select id="edit" autocomplete="off">
+            <option value="taking a walk instead of smoking after dinner">Keep the action and timing</option>
+            <option value="the counsellor discussed taking a walk instead of smoking after dinner">Include the speaker</option>
+          </select>
+          <p id="edit-quote"></p>
+          <button id="apply" class="btn">Use this passage</button><button class="plain" id="cancel">Cancel</button>
+        </div>
+        <div class="row receipt"><span id="verdict" role="status">Awaiting review</span><button class="plain" id="reset" disabled><svg class="icon" aria-hidden="true"><use href="#undo"/></svg>Reset</button></div>
+        <details id="inspect" hidden><summary>Inspect local decision</summary><dl id="record"></dl></details>
+        <p class="small">This is an illustration. Your choices stay in this tab and leave the study results unchanged.</p>
+      </div>
+    </div>
+    <div class="wrap close">
+      <p>If a reviewer will act on each code, <em>what would you check before accepting the workflow?</em></p>
+      <a class="next" href="#stability">Revisit the decisions <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer id="methods" tabindex="-1">
+  <div class="wrap">
+    <p class="eyebrow">Methods &amp; data</p>
+    <h2>Check the study</h2>
+    <p>Zack van Allen (2026). <cite>The analytic multiverse of AI-assisted directed content analysis: a framework, open tools, and a screening study.</cite> PsyArXiv, version 1.</p>
+    <div class="links">
+      <a href="/methods/analytic-multiverse.html">Write-up ↗</a>
+      <a href="https://osf.io/preprints/psyarxiv/rnjsx_v1">Preprint ↗</a>
+      <a href="https://github.com/ZvanAllen/qualframe">QualFrame code ↗</a>
+      <a href="https://doi.org/10.17605/OSF.IO/9287H">OSF release ↗</a>
+    </div>
+    <details>
+      <summary>Trace the figures to the files</summary>
+      <p>Start with the <a href="https://osf.io/download/bgtj2/">release README and data dictionary</a>. Only the 40-report screen appears here. Figure 3 uses <code>screening_decisions.csv.gz</code> and <code>run_metrics.csv</code>. Filter to <code>screen-haiku-09</code> or <code>screen-luna-09</code>, group by report and technique, then order by repeat. Report numbers are draw ranks in <code>screening_reports_40.csv</code>.</p>
+      <p>Figures 4 and 5 use <code>cell_summary.csv</code>, <code>review_checks.json</code> and <code>followup.json</code>. The <a href="https://osf.io/m4ufb/">archived analysis scripts</a> numbered 01, 02 and 06 cover these results. The pre-run design lists preset effort for the extra repeats. Recorded settings in <code>screening_scoring_metrics.csv</code> and the preprint identify low effort in all eight runs of setup 09.</p>
+    </details>
+    <p class="small credit">Model decisions and results adapted from the OSF release by Zack van Allen (2026). This walkthrough filters, renumbers and reformats the data. The action planning definition paraphrases the Behaviour Change Technique Ontology, <a href="https://doi.org/10.12688/wellcomeopenres.19363.2">Marques et al. (2024)</a>. Both are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The fictional example is original.</p>
+    <a class="next" href="#start">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</footer>
+</body>
+</html>

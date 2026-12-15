@@ -421,18 +421,21 @@
   .walk-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.6rem; }
   .walk-head h2 { font-size: clamp(1.6rem, 2.6vw, 2.05rem); margin-top: 0.5rem; }
   .walk-head p.walk-sub { color: var(--muted); max-width: 34rem; }
-  .walk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .walk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   .walk-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: transform 0.18s ease, border-color 0.18s ease; }
   .walk-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .walk-card img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--bg-alt); }
-  .walk-body { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.15rem 1.3rem 1.3rem; flex: 1; }
+  .walk-card img, .walk-preview { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--bg-alt); }
+  .walk-preview { overflow: hidden; }
+  .walk-preview img { object-position: top; transform: scale(1.13); transform-origin: top center; }
+  .walk-body { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.1rem; flex: 1; }
   .walk-body .tag { align-self: flex-start; }
   .walk-body h3 { font-size: 1.2rem; line-height: 1.25; }
   .walk-body p { font-size: 0.97rem; color: var(--text); flex: 1; }
   .walk-cta { font-weight: 600; color: var(--accent-ink); font-size: 0.95rem; }
   .walk-card:hover .walk-cta { text-decoration: underline; text-underline-offset: 3px; }
   .walk-note { margin-top: 0.9rem; font-size: 0.9rem; color: var(--muted); }
-  @media (max-width: 1000px) { .walk-grid { grid-template-columns: 1fr; max-width: 36rem; } }
+  @media (max-width: 1050px) { .walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .walk-grid { grid-template-columns: 1fr; } }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1000px) {
@@ -584,9 +587,20 @@
           <p class="eyebrow">Interactive walkthroughs</p>
           <h2 id="walk-title">Step through the evaluations</h2>
         </div>
-        <p class="walk-sub">Three studies you can explore in the browser, each with its methods, sources and code. Best on a laptop or desktop.</p>
+        <p class="walk-sub">Four studies you can explore in the browser, each with its methods, sources and code. Best on a laptop or desktop.</p>
       </div>
       <div class="walk-grid">
+        <a class="walk-card" href="projects/qualframe-multiverse/">
+          <span class="walk-preview">
+            <img src="projects/qualframe-multiverse/social-card.png" width="1440" height="900" alt="" loading="lazy">
+          </span>
+          <div class="walk-body">
+            <span class="tag tag-accent">AI-assisted coding</span>
+            <h3>Same score. Same decisions?</h3>
+            <p>Two models each coded 40 smoking-cessation reports four times. See which codes changed from run to run even as overall agreement stayed steady.</p>
+            <span class="walk-cta">Open the walkthrough &rarr;</span>
+          </div>
+        </a>
         <a class="walk-card" href="projects/robot-success/">
           <img src="projects/robot-success/thumb.jpg" width="720" height="378" alt="Robot arm placing a lid on a pot, with the question: did the robot finish the task?" loading="lazy">
           <div class="walk-body">
@@ -640,6 +654,7 @@
             <p>An open-source research prototype for AI-assisted directed content analysis: a language model applies a codebook to transcripts, and a person reviews every proposed code beside its source passage, with provenance, versioned methods and traceable exports.</p>
             <p class="evidence">A screening study of <strong>32 configurations</strong> shows how setup choices, and the way agreement is scored, change how well AI coding matches human coding.</p>
             <div class="item-links">
+              <a class="text-link" href="projects/qualframe-multiverse/">Interactive walkthrough</a>
               <a class="text-link" href="https://osf.io/preprints/psyarxiv/rnjsx_v1" target="_blank" rel="noopener noreferrer">PsyArXiv preprint</a>
               <a class="text-link" href="methods/analytic-multiverse.html">Multiverse write-up</a>
               <a class="text-link" href="https://github.com/ZvanAllen/qualframe" target="_blank" rel="noopener noreferrer">QualFrame on GitHub</a>
@@ -795,7 +810,7 @@
       <ul class="news-list">
         <li class="news-item">
           <span class="news-date">Dec 2026</span>
-          <p><strong>Three interactive walkthroughs</strong>: a new study of whether low-cost vision-language judges can tell when a robot has finished a task, <em>Pressure or Persuasion?</em>, and an ED replay comparing a triage rule with a local language model. <a class="text-link" href="#walkthroughs">Explore them</a></p>
+          <p><strong>Four interactive walkthroughs</strong>: compare repeated QualFrame coding decisions, judge whether a robot finished a task, explore <em>Pressure or Persuasion?</em>, and replay a synthetic ED queue under a triage rule and a local language model. <a class="text-link" href="#walkthroughs">Explore them</a></p>
         </li>
         <li class="news-item">
           <span class="news-date">Nov 2026</span>
